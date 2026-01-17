@@ -1,0 +1,808 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.review-form {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.05);
+    animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.review-form h1 {
+    margin: 0 0 1.5rem 0;
+    font-size: 2rem;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    padding: 0;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #333;
+}
+
+.rating {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.rating label {
+    padding: 0.5rem;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: normal;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.rating label:hover {
+    background-color: #e9ecef;
+}
+
+.rating input[type="radio"] {
+    margin: 0;
+    cursor: pointer;
+    min-width: 20px;
+    min-height: 20px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder,
+textarea::placeholder {
+    color: #adb5bd;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #28a745;
+    box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.15);
+    background-color: #f8fff9;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.input-error {
+    border-color: #dc3545 !important;
+}
+
+.error-text {
+    color: #dc3545;
+    font-size: 0.875rem;
+    display: block;
+    margin-top: 0.25rem;
+}
+
+button {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+    min-height: 44px;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.3s ease;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #218838 0%, #1aa179 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(40, 167, 69, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+/* Submitted Review Display */
+.submitted-display {
+    margin-top: 2rem;
+}
+
+.submitted-display h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.review-card {
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    padding: 1.5rem;
+    border-left: 5px solid #28a745;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.review-card:hover {
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+}
+
+.review-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.review-card-header div {
+    flex: 1;
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    margin-left: 0.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+    position: relative;
+    overflow: hidden;
+    font-weight: bold;
+}
+
+.delete-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.delete-btn:hover {
+    background: linear-gradient(135deg, #c82333 0%, #ff5252 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.5);
+}
+
+.delete-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.delete-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.remove-btn {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+    width: auto;
+    display: inline-block;
+}
+
+.remove-btn:hover {
+    background: linear-gradient(135deg, #c82333 0%, #ff5252 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+}
+
+.remove-btn:active {
+    transform: translateY(0);
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    width: auto;
+    display: inline-block;
+}
+
+.edit-btn:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #003d82 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 123, 255, 0.4);
+}
+
+.edit-btn:active {
+    transform: translateY(0);
+}
+
+.reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.reviews-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.clear-btn {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.clear-btn:hover {
+    background: linear-gradient(135deg, #c82333 0%, #ff5252 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+}
+
+.clear-btn:active {
+    transform: translateY(0);
+}
+
+.review-card h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+    color: #333;
+}
+
+.review-card p {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+    color: #555;
+}
+
+.review-card strong {
+    color: #28a745;
+}
+
+.date {
+    font-size: 0.875rem;
+    color: #6c757d;
+    text-align: right;
+    margin-top: 0.5rem;
+}
+
+/* Responsive Design */
+
+/* Large Screens (1024px and above) */
+@media (min-width: 1024px) {
+    .container {
+        padding: 2rem;
+    }
+
+    .review-form {
+        box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+}
+
+/* Tablets (769px - 1023px) */
+@media (min-width: 769px) and (max-width: 1023px) {
+    html {
+        font-size: 15px;
+    }
+
+    .container {
+        max-width: 95%;
+        padding: 1.25rem;
+    }
+
+    .review-form {
+        padding: 1.75rem;
+    }
+}
+
+/* Small Tablets (601px - 768px) */
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+
+    .container {
+        margin: 1.5rem auto;
+        padding: 0.75rem;
+        max-width: 95%;
+    }
+
+    .review-form {
+        padding: 1.5rem;
+        border-radius: 10px;
+    }
+
+    .review-form h1 {
+        font-size: 1.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+        padding: 0.7rem;
+    }
+
+    button {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.95rem;
+        min-height: 42px;
+    }
+
+    .review-card {
+        padding: 1.25rem;
+        border-radius: 6px;
+    }
+
+    .review-card h3 {
+        font-size: 1.1rem;
+    }
+
+    textarea {
+        min-height: 110px;
+    }
+}
+
+/* Mobile phones (481px - 600px) */
+@media (min-width: 481px) and (max-width: 600px) {
+    html {
+        font-size: 14.5px;
+    }
+
+    .container {
+        margin: 1.25rem auto;
+        padding: 0.75rem;
+    }
+
+    .review-form {
+        padding: 1.25rem;
+    }
+
+    .review-form h1 {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .rating {
+        padding: 0.6rem;
+        gap: 0.4rem;
+    }
+
+    .rating label {
+        padding: 0.4rem;
+        font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+        padding: 0.65rem;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 0.6rem 1.1rem;
+        font-size: 0.92rem;
+        min-height: 42px;
+    }
+
+    .review-card {
+        padding: 1.1rem;
+    }
+
+    textarea {
+        min-height: 105px;
+    }
+}
+
+/* Small phones (425px - 480px) */
+@media (min-width: 375px) and (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+
+    .container {
+        margin: 1rem auto;
+        padding: 0.5rem;
+    }
+
+    .review-form {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .review-form h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.1rem;
+    }
+
+    label {
+        font-size: 0.95rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .rating {
+        padding: 0.5rem;
+        gap: 0.3rem;
+    }
+
+    .rating label {
+        padding: 0.35rem;
+        font-size: 0.9rem;
+        gap: 0.15rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+        padding: 0.65rem;
+        font-size: 16px;
+        border-radius: 5px;
+    }
+
+    textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    button {
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+        min-height: 42px;
+    }
+
+    .submitted-display h2 {
+        font-size: 1.25rem;
+    }
+
+    .review-card {
+        padding: 1rem;
+        border-left-width: 4px;
+        border-radius: 6px;
+        margin-bottom: 0.75rem;
+    }
+
+    .review-card h3 {
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .review-card p {
+        margin: 0.4rem 0;
+        font-size: 0.95rem;
+    }
+
+    .error-text {
+        font-size: 0.8rem;
+        margin-top: 0.2rem;
+    }
+
+    .date {
+        font-size: 0.8rem;
+        margin-top: 0.4rem;
+    }
+}
+
+/* Extra small phones (320px - 374px) */
+@media (max-width: 374px) {
+    html {
+        font-size: 13px;
+    }
+
+    .container {
+        margin: 0.75rem auto;
+        padding: 0.5rem;
+    }
+
+    .review-form {
+        padding: 0.75rem;
+        border-radius: 8px;
+    }
+
+    .review-form h1 {
+        font-size: 1.35rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    label {
+        font-size: 0.9rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .rating {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.5rem;
+        gap: 0.2rem;
+    }
+
+    .rating label {
+        width: 100%;
+        padding: 0.35rem;
+        font-size: 0.85rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+        padding: 0.6rem;
+        font-size: 16px;
+        border-radius: 4px;
+    }
+
+    textarea {
+        min-height: 90px;
+    }
+
+    button {
+        padding: 0.6rem 0.9rem;
+        font-size: 0.85rem;
+        min-height: 40px;
+    }
+
+    .submitted-display h2 {
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .review-card {
+        padding: 0.85rem;
+        margin-bottom: 0.7rem;
+    }
+
+    .review-card h3 {
+        font-size: 0.95rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .review-card p {
+        margin: 0.3rem 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .error-text {
+        font-size: 0.75rem;
+    }
+
+    .date {
+        font-size: 0.75rem;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+    .container {
+        margin: 0.5rem auto;
+    }
+
+    .review-form {
+        padding: 1rem;
+    }
+
+    .review-form h1 {
+        margin-bottom: 0.75rem;
+    }
+
+    .form-group {
+        margin-bottom: 0.75rem;
+    }
+
+    textarea {
+        min-height: 80px;
+    }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    }
+
+    .review-form {
+        background-color: #2d2d2d;
+        color: #f0f0f0;
+    }
+
+    .review-form h1,
+    label {
+        color: #f0f0f0;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+        background-color: #1a1a1a;
+        color: #f0f0f0;
+        border-color: #404040;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus,
+    select:focus {
+        background-color: #232323;
+        border-color: #28a745;
+    }
+
+    .rating {
+        background-color: #1a1a1a;
+        border-color: #404040;
+    }
+
+    .rating label:hover {
+        background-color: #404040;
+    }
+
+    .review-card {
+        background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+        color: #f0f0f0;
+    }
+
+    .review-card p,
+    .submitted-display h2 {
+        color: #f0f0f0;
+    }
+
+    .date {
+        color: #999;
+    }
+}
